@@ -719,7 +719,7 @@ def _consent_finding(event: dict) -> Optional[dict]:
 INSTALL_ROLES = frozenset({
     "User.ReadBasic.All", "MailboxSettings.Read", "AuditLogsQuery.Read.All", "Mail.Send",
     "User.RevokeSessions.All", "User.EnableDisableAccount.All", "User.Read.All", "MailboxSettings.ReadWrite",
-    "RoleManagement.Read.Directory", "Application.Read.All", "ActivityFeed.Read",
+    "RoleManagement.Read.Directory", "Application.Read.All", "ActivityFeed.Read", "AuditLog.Read.All",
 })
 _RESPONSE_ROLES = frozenset({"User.RevokeSessions.All", "User.EnableDisableAccount.All", "User.Read.All",
                              "MailboxSettings.ReadWrite"})
@@ -729,13 +729,16 @@ def install_roles() -> frozenset:
     """The roles that install.ps1 grants with the choices of this installation (its app settings).
 
     Mail.Send only with MAIL_SEND_SCOPE tenant; the response roles only with
-    RESPONSE_PERMISSIONS true. A grant outside this set to the monitor app alerts.
+    RESPONSE_PERMISSIONS true; AuditLog.Read.All only with ENTRA_AUDIT_LOG true.
+    A grant outside this set to the monitor app alerts.
     """
-    roles = set(INSTALL_ROLES) - _RESPONSE_ROLES - {"Mail.Send"}
+    roles = set(INSTALL_ROLES) - _RESPONSE_ROLES - {"Mail.Send", "AuditLog.Read.All"}
     if os.environ.get("MAIL_SEND_SCOPE", "tenant").strip().lower() != "mailbox":
         roles.add("Mail.Send")
     if os.environ.get("RESPONSE_PERMISSIONS", "").strip().lower() == "true":
         roles |= _RESPONSE_ROLES
+    if config.entra_audit_log():
+        roles.add("AuditLog.Read.All")
     return frozenset(roles)
 # ModifiedProperties that name the app that gets an app role (not the resource).
 _GRANTEE_PROPERTIES = {"ServicePrincipal.AppId", "ServicePrincipal.ObjectID", "ServicePrincipal.Name"}
@@ -1429,6 +1432,57 @@ def _mfa_finding(event: dict) -> Optional[dict]:
 def detect_mfa_changes(events: list[dict]) -> list[dict]:
     """Flag an MFA method added to an account that had MFA, per-user MFA off, tenant MFA changes."""
     return _run(events, _mfa_finding)
+
+
+# -----------------------------------------------------------------------------
+# Sign-in methods added in Entra ID (passkeys, Windows Hello): entra_audit.py
+# -----------------------------------------------------------------------------
+
+# The operations of the records that entra_audit.to_records() makes from the Entra directory audit log.
+METHOD_ADDED = "Sign-in method added"
+METHOD_REMOVED = "Sign-in method removed"
+_OBJECT_ID = re.compile(r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}")   # a user named by ID
+_PASSWORDLESS = {"passkey", "Windows Hello for Business", "platform credential", "passwordless phone sign-in"}
+
+
+def _method_note(method: str) -> str:
+    if method in _PASSWORDLESS:
+        return "It signs in without the password, and a password reset does not remove it."
+    return "It signs in without the password until it expires." if method == "Temporary Access Pass" else ""
+
+
+def _registration_finding(event: dict) -> Optional[dict]:
+    operation = _operation(event)
+    if operation not in (METHOD_ADDED, METHOD_REMOVED):
+        return None
+    target = _target_user(event)
+    actor = _actor_name(event)
+    method = str(event.get("Method") or "sign-in method")
+    detail = str(event.get("MethodDetail") or "")
+    name = f"{method} ({detail})" if detail else method
+    ip = extract_ip(event)
+    if "@" not in actor and not _OBJECT_ID.fullmatch(actor):
+        by = f"Record written by {actor}."
+    elif actor.lower() != target.lower():
+        by = f"Changed by {actor}{f', from {ip}' if ip else ''}."
+    else:
+        by = f"By the user, or by someone with the user's sign-in{f', from {ip}' if ip else ''}."
+    if operation == METHOD_REMOVED:
+        # An attacker adds a method; a removal is shown as context for a later alert of the user.
+        finding = _finding("mfa_change", "medium", target, f"A {name} was removed from {target}. {by}",
+                           event, target=target)
+        finding["list_only"] = True
+        return finding
+    note = _method_note(method)
+    finding = _finding("mfa_change", "medium", target,
+                       " ".join(t for t in (f"A {name} was added to {target}.", note, by) if t), event, target=target)
+    finding["needs_context"] = True
+    return finding
+
+
+def detect_sign_in_method_registrations(events: list[dict]) -> list[dict]:
+    """Flag a passkey, Windows Hello, or other sign-in method added (records from entra_audit.py)."""
+    return _run(events, _registration_finding)
 
 
 # -----------------------------------------------------------------------------

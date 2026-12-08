@@ -10,6 +10,7 @@ Emails:
 import hashlib
 import json
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -21,6 +22,7 @@ from azure.data.tables import TableServiceClient
 import admin_api
 import admin_store
 import config
+import entra_audit
 import geo_monitor
 import journal
 import failed_signins
@@ -63,6 +65,8 @@ from compromise_detector import (
     detect_admin_roles,
     detect_app_credentials,
     detect_domain_federation,
+    detect_sign_in_method_registrations,
+    METHOD_ADDED,
 )
 from insights_client import get_monthly_login_stats, get_stats
 import onboarding
@@ -288,7 +292,11 @@ def audit_log_monitor(timer: func.TimerRequest) -> None:
         if complete:
             complete_until[content_type] = end
 
-    if not records:
+    # Before the check below: a failure of the unified audit log does not stop this read.
+    entra, entra_until = _entra_records(events_table, started)
+    if not records and not entra:
+        if entra_until:
+            entra_audit.save(events_table, entra_until)
         return
 
     _check_setup_confirmation(events_table)
@@ -329,7 +337,7 @@ def audit_log_monitor(timer: func.TimerRequest) -> None:
         failed = True
         logging.exception("Session check failed")
     try:
-        _run_compromise_check(events_table, ip_cache_table, processed_keys, aad + exchange)
+        _run_compromise_check(events_table, ip_cache_table, processed_keys, aad + exchange + entra)
     except Exception:
         failed = True
         logging.exception("Compromise check failed")
@@ -349,6 +357,8 @@ def audit_log_monitor(timer: func.TimerRequest) -> None:
     if not failed:
         for content_type, end in complete_until.items():
             _write_checkpoint(events_table, content_type, end)
+        if entra_until:
+            entra_audit.save(events_table, entra_until)
 
     elapsed = (datetime.now(timezone.utc) - started).total_seconds()
     logging.info(f"audit_log_monitor run completed in {elapsed:.1f}s")
@@ -357,6 +367,24 @@ def audit_log_monitor(timer: func.TimerRequest) -> None:
             f"Run duration {elapsed:.1f}s is near the 2-minute interval. "
             "The timer does not start a run while the previous run continues."
         )
+
+
+def _entra_records(events_table, now: datetime) -> tuple:
+    """(records, until): sign-in methods added or removed, from the Entra directory audit log.
+
+    Each read starts entra_audit.OVERLAP before the last one. The dedup keys cover
+    DEDUP_WINDOW_MINUTES; an older record (a read after a pause) is checked one by one.
+    """
+    try:
+        records, until = entra_audit.poll(events_table, now)
+    except Exception:
+        logging.exception("Entra directory audit log not read")
+        return [], None
+    old = now - timedelta(minutes=config.DEDUP_WINDOW_MINUTES - 5)
+    if events_table is not None:
+        records = [r for r in records if journal.event_time(r, now) >= old
+                   or not _was_processed(events_table, finding_key({"type": "mfa_change", "event": r}))]
+    return records, until
 
 
 def _actor_ids(record: dict) -> list:
@@ -749,6 +777,7 @@ _DETECTORS = (
     detect_admin_roles,
     detect_app_credentials,
     detect_domain_federation,
+    detect_sign_in_method_registrations,
 )
 
 
@@ -801,7 +830,9 @@ def _run_compromise_check(events_table, ip_cache_table, processed_keys: set, eve
         return
     # The sign-in networks of an MFA change, before the IP lookups: a new network's IP is looked up too.
     mfa_new = {}     # id(finding) -> the IPs of new networks in the hour before the change
-    mfa_networks = {id(f): _mfa_networks(f, geo_table, now, mfa_new) for f in new_findings if mfa_method_change(f)}
+    mfa_networks = {id(f): (_registration_networks(f, geo_table, now, mfa_new) if _own_ip(f)
+                            else _mfa_networks(f, geo_table, now, mfa_new))
+                    for f in new_findings if _method_change(f)}
     # Findings that need context last: the other alerts of this batch are in the journal first.
     new_findings.sort(key=lambda f: 1 if _needs_context(f) else 0)
 
@@ -840,8 +871,10 @@ def _run_compromise_check(events_table, ip_cache_table, processed_keys: set, eve
                     f"({analysis['org']}, risk {analysis['risk_score']}/100)"
                 )
                 finding["severity"] = "high"
-            elif geo_monitor.is_unusual(geo_table, str(finding.get("user", "")), cc, now):
-                ip_context = f"Source IP country {cc} is new for this user ({analysis['org']})"
+            elif geo_monitor.is_unusual(geo_table, _ip_owner(finding), cc, now):
+                owner = _ip_owner(finding)
+                who = "this user" if owner == str(finding.get("user", "")) else owner
+                ip_context = f"Source IP country {cc} is new for {who} ({analysis['org']})"
                 finding["severity"] = "high"
         # An MFA method change or a rule that only deletes mail: an email only with context.
         if _needs_context(finding) and finding["severity"] != "high":
@@ -892,6 +925,32 @@ def mfa_method_change(finding: dict) -> bool:
     return finding.get("type") == "mfa_change" and event.get("Operation") == "Update user."
 
 
+def method_registration(finding: dict) -> bool:
+    """A sign-in method (a passkey, Windows Hello) added to one account: from the Entra directory audit log."""
+    event = finding.get("event") or {}
+    return finding.get("type") == "mfa_change" and event.get("Operation") == METHOD_ADDED
+
+
+_OBJECT_ID = re.compile(r"[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}")
+
+
+def _method_change(finding: dict) -> bool:
+    """An MFA method change (unified audit log) or a sign-in method added (Entra directory audit log)."""
+    return mfa_method_change(finding) or method_registration(finding)
+
+
+def _ip_owner(finding: dict) -> str:
+    """Whose countries the source IP is compared with: the admin who added a sign-in method to
+    another user (the Entra record has the admin's IP), else the user."""
+    return _accounts(finding)[1] if method_registration(finding) else str(finding.get("user", ""))
+
+
+def _own_ip(finding: dict) -> bool:
+    """The record of a sign-in method added has the IP of the person who added it."""
+    ip = finding.get("ip")
+    return method_registration(finding) and bool(ip) and not is_private_ip(ip)
+
+
 def _needs_context(finding: dict) -> bool:
     """An MFA method change, or an inbox rule that only deletes mail: email only with context."""
     return mfa_method_change(finding) or bool(finding.get("needs_context"))
@@ -911,7 +970,9 @@ def _accounts(finding: dict) -> tuple:
     and whether that is an admin who changed another user's MFA."""
     user = str(finding.get("user") or "").strip()
     actor = str(finding.get("actor") or "").strip()
-    admin = mfa_method_change(finding) and "@" in actor and actor.lower() != user.lower()
+    # An Entra record can name the admin by object ID only (no UPN in the read): another person too.
+    other = "@" in actor or (method_registration(finding) and bool(_OBJECT_ID.fullmatch(actor)))
+    admin = _method_change(finding) and other and actor.lower() != user.lower()
     return user, (actor if admin else user), admin
 
 
@@ -953,6 +1014,36 @@ def _mfa_networks(finding: dict, geo_table, now: datetime, new_ips: Optional[dic
             f"{MFA_PRIOR_DAYS} days before"), "", True
 
 
+def _registration_networks(finding: dict, geo_table, now: datetime, new_ips: Optional[dict] = None) -> tuple:
+    """(quiet reason, alert context, wait) for a sign-in method added, from the IP in its record.
+
+    The Entra record has the IP of the person who added the method: the user (My Sign-ins), or an
+    admin for another user. As for an MFA change: a network that this person did not use before
+    alerts (``new_ips`` gets the IP, for _known_provider), and the learning period sends no email.
+    """
+    _, signer, admin = _accounts(finding)
+    who = signer if admin else "the user"
+    ip = finding["ip"]
+    row = signin_networks.view(geo_table, signer)
+    if not row:
+        return "", f"Added from {ip}. No sign-in by {who} was seen before", True
+    when = journal.event_time(finding.get("event") or {}, now)
+    known = signin_networks.known(row, ip, when)
+    if known is None and signin_networks.near(row, when)["history"]:
+        # The IP has another version than the person's networks (a dual-stack connection): the
+        # sign-ins in the hour before decide, as for an MFA change.
+        return _mfa_networks(finding, geo_table, now, new_ips)
+    others = f"{'neither account' if admin else 'the user'} had no other alert in the {MFA_PRIOR_DAYS} days before"
+    if known is None:
+        return (f"No email: added from {ip}. The monitor has seen the sign-in networks of {who} for less than "
+                f"{signin_networks.LEARN_DAYS} days ({_history_age(row, now)}), and {others}"), "", False
+    if known is False:
+        if new_ips is not None:
+            new_ips[id(finding)] = [ip]
+        return "", f"Added from {ip}, a network that {'they' if admin else 'the user'} did not use before", False
+    return f"No email: added from {ip} (a network {who} used before), and {others}", "", True
+
+
 def _clean_asns(ips: list, ip_cache_table) -> dict:
     """{ip: "AS123"} for the IPs whose cached lookup is clean (the login check looked them up).
 
@@ -982,7 +1073,9 @@ def _known_provider(finding: dict, geo_table, ip_data: dict, now: datetime) -> s
         return ""
     who = signer if admin else "the user"
     name = network_fields(ip_data)["network"]
-    return (f"No email: changed after a sign-in by {who} from {finding.get('ip')}, a new network of a provider "
+    own = method_registration(finding) and finding.get("ip") == (finding.get("event") or {}).get("ClientIP")
+    how = "added from" if own else f"changed after a sign-in by {who} from"
+    return (f"No email: {how} {finding.get('ip')}, a new network of a provider "
             f"that {'they' if admin else 'the user'} signed in from before ({name + ', ' if name else ''}{asn}), "
             f"from a clean IP, and {'neither account' if admin else 'the user'} had no other alert in the "
             f"{MFA_PRIOR_DAYS} days before")
@@ -1022,7 +1115,7 @@ def _context_review(finding: dict, geo_table, now: datetime, mfa_networks: Optio
     if ip_unchecked:
         context = mfa_networks[1] if mfa_networks else ""
         return "", "; ".join(t for t in (context, "The source IP was not checked (the IP lookup failed)") if t), False
-    if mfa_method_change(finding):
+    if _method_change(finding):
         return mfa_networks or ("", "", False)
     before = timedelta(hours=RULE_SIGNIN_HOURS)
     row = signin_networks.view(geo_table, user)

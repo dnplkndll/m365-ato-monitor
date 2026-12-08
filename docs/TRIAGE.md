@@ -52,7 +52,7 @@ Do these steps in this order for a real or unconfirmed alert. If the attacker is
    - Entra admin center > Users > the user > **Authentication methods**.
    - Ask the user about each method. Delete each method that the user does not know.
    - Do this step immediately after step 2. If self-service password reset is on, an attacker's method can reset the password again.
-   - The unified audit log does not show passkey, FIDO2, and Windows Hello registrations. The monitor cannot see them. Read the list.
+   - The unified audit log does not show passkey, FIDO2, and Windows Hello registrations. The monitor sees them only with `-EntraAuditLog yes` (the Entra directory audit log). Read the list.
    - Also open Entra admin center > Users > the user > **Devices**. Delete devices that the user does not know.
 4. **Check inbox rules and forwarding.**
    - Outlook on the web, as the user > Settings > Mail > **Rules**, and Settings > Mail > **Forwarding**.
@@ -480,7 +480,9 @@ A method added by the user or by an admin sends no email if both of these are tr
 
 The change then shows in the alert list as "Known sign-in". The alert says which case applies: another alert, a sign-in from a new network (its IP), or no sign-in seen. After an install or the update that adds this, the monitor loads 30 days of past sign-ins from the audit log, once. While a user's network history is shorter than 14 days, a change sends no email unless there was another alert ("Known sign-in", the reason says so).
 
-The alert names the methods before and after the change, marks the default method, and lists changed phone numbers, email, and Authenticator devices. Signs of an attacker: a new phone number or email that the user does not know, the default changed to a text message or voice call, or an Authenticator method removed. The monitor cannot see passkey, FIDO2, and Windows Hello registrations.
+The alert names the methods before and after the change, marks the default method, and lists changed phone numbers, email, and Authenticator devices. Signs of an attacker: a new phone number or email that the user does not know, the default changed to a text message or voice call, or an Authenticator method removed.
+
+**Sign-in method added** (with `-EntraAuditLog yes`): a passkey, Windows Hello for Business, a platform credential, passwordless phone sign-in, or a Temporary Access Pass. Microsoft writes these only to the Entra directory audit log. The record has the IP of the person who added the method, so the rules above use that IP instead of the sign-ins in the hour before: a network that the person did not use before alerts. A passkey signs in without the password, and a password reset does not remove it: delete a passkey that the user does not know (Authentication methods). A removed passkey is listed with no email. Without the option, the monitor cannot see these methods.
 
 <a id="admin_role"></a>
 ## admin_role — Admin role

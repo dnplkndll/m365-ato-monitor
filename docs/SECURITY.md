@@ -27,7 +27,7 @@ flowchart LR
   admin -->|"Entra sign-in, then role check<br>Monitor.Admin, listed users or roles"| func
   func --- mi
   mi -->|"federated credential"| entra
-  func -->|"ActivityFeed.Read, AuditLogsQuery.Read.All"| audit
+  func -->|"ActivityFeed.Read, AuditLogsQuery.Read.All<br>optional: AuditLog.Read.All"| audit
   func -->|"send as the alert mailbox only"| mail
   func -.->|"optional: revoke, block, rule off"| entra
   func -->|"Azure RBAC, managed identity"| st
@@ -52,6 +52,7 @@ The monitor sends IP addresses to proxycheck.io. The optional update check sends
 | Microsoft Graph | `AuditLogsQuery.Read.All` | Application | Always | Search the audit log in Microsoft Purview: up to 180 days of history for the onboarding scan, and the audit log search on the user page. It reads the same audit data as `ActivityFeed.Read`. Each user page search is in History. The scoped pair `AuditLogsQuery-Exchange.Read.All` and `AuditLogsQuery-Entra.Read.All` also works, with Exchange and Entra ID records only |
 | Microsoft Graph | `RoleManagement.Read.Directory` | Application | Always | Read directory role assignments: who has Global Administrator and the other roles in Settings > Management UI access. Read only |
 | Microsoft Graph | `Application.Read.All` | Application | Always | Read service principals: which tenant owns the app that made a change. An app consent by a Microsoft first-party app is journaled as "Microsoft service" and not emailed. MFA and role changes always alert. Read only. It reads app settings and credential metadata. It does not read secrets |
+| Microsoft Graph | `AuditLog.Read.All` | Application | With `-EntraAuditLog yes` | Read the Entra directory audit log: the records of the Authentication Methods and Device Registration Service (a passkey, Windows Hello, or another sign-in method added). Read only. On a tenant with Entra ID P1, it can also read the sign-in logs. The monitor does not read them |
 | Microsoft Graph | `Mail.Send` | Application | With `-MailSendScope tenant` (the default) | Send alert emails from `ADMIN_EMAIL`. With `-MailSendScope mailbox`, the app does not have this permission: Exchange Online RBAC for Applications grants "Application Mail.Send" for the members of the group `<name>-senders` only |
 | Microsoft Graph | `User.RevokeSessions.All` | Application | Response permissions | Revoke sessions (automatic, and from the user page) |
 | Microsoft Graph | `User.EnableDisableAccount.All`, `User.Read.All` | Application | Response permissions | Block and unblock sign-in (automatic, and from the user page); read account state |
@@ -62,6 +63,8 @@ The monitor sends IP addresses to proxycheck.io. The optional update check sends
 | Storage account | Storage Blob Data Owner, Storage Table Data Contributor | Azure RBAC (managed identity) | Always | The Functions host (timers, code package) and the app's tables |
 
 `install.ps1` grants the response permissions only if you answer yes (default) or use `-ResponsePermissions yes`. Management UI admins can then use the response actions on the user page: Revoke sessions, Block sign-in, Unblock sign-in, and Turn off or Turn on a rule. No setting in the management UI turns these actions off. The automatic response stays off until you turn it on in the management UI. `-ResponsePermissions no` removes the permissions.
+
+`install.ps1` grants `AuditLog.Read.All` only with `-EntraAuditLog yes`, or a yes to the question of a first install. `-Yes` and `-Update` do not add it. `-EntraAuditLog no` removes it.
 
 Graph `Mail.Send` (Application) lets the app send as any mailbox in the tenant. The default install grants it. The other option needs an Exchange Online sign-in with a device code and the Exchange Administrator role. For this reason, a first install asks which one to use. With `-MailSendScope mailbox`, the app does not get Graph `Mail.Send`: Exchange Online limits the app to the members of one group, which the app cannot change ([How-To](HOW_TO.md#limit-mailsend-to-the-alert-mailbox)). You can change an installation to `mailbox` at any time.
 

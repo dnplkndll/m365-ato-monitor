@@ -58,6 +58,15 @@
     on the user page. The automatic response stays off until you turn it on
     in the management UI. no: email only. ask (default): ask.
 
+.PARAMETER EntraAuditLog
+    yes: grant AuditLog.Read.All (read only) so that the monitor reads the Entra
+    directory audit log and alerts when a passkey, Windows Hello for Business,
+    a platform credential, passwordless phone sign-in, or a Temporary Access
+    Pass is added to an account. Microsoft writes these only to that log, not
+    to the unified audit log. no: not checked (a rerun removes the permission).
+    ask (default): keep the setting of the installation; a first install asks.
+    -Yes and -Update without the setting: no.
+
 .PARAMETER MailSendScope
     tenant (default): Graph Mail.Send for every mailbox. The app can send as
     any mailbox of the tenant. There is no other sign-in. mailbox: the app can
@@ -153,6 +162,7 @@ param(
     [string]$SubscriptionId = '',
     [string]$Tenant = '',
     [Parameter(ParameterSetName = 'Install')][ValidateSet('ask', 'yes', 'no')][string]$ResponsePermissions = 'ask',
+    [Parameter(ParameterSetName = 'Install')][Parameter(ParameterSetName = 'Update')][ValidateSet('ask', 'yes', 'no')][string]$EntraAuditLog = 'ask',
     [Parameter(ParameterSetName = 'Install')][ArgumentCompleter({ param($c, $p, $word) 'mailbox', 'tenant' | Where-Object { $_ -like "$word*" } })][string]$MailSendScope = 'tenant',
     [Parameter(ParameterSetName = 'Install')][string[]]$UiAdmins = @(),
     [Parameter(ParameterSetName = 'Install')][Parameter(ParameterSetName = 'Update')][ValidateRange(0, 24)][int]$UiSessionHours = 0,
@@ -201,6 +211,8 @@ $script:GraphRolesBase = @('User.ReadBasic.All', 'MailboxSettings.Read', 'AuditL
 $script:GraphRolesMail = @('Mail.Send')
 $script:GraphRolesResponse = @('User.RevokeSessions.All', 'User.EnableDisableAccount.All', 'User.Read.All',
     'MailboxSettings.ReadWrite')
+# -EntraAuditLog yes: read the Entra directory audit log (sign-in methods added, for example passkeys).
+$script:GraphRolesEntraAudit = @('AuditLog.Read.All')
 
 $script:Step = 0
 $script:MailScopeNew = $false   # set by Install-Monitor: the Exchange Mail.Send scope was just made
@@ -1998,7 +2010,7 @@ function Get-AutoResponseText($Config, [bool]$First) {
 # The last lines of an install: where the management UI is, what the monitor can do, and what is
 # left to do. $Status: /api/status, or $null. $Scope: the Mail.Send scope that the person chose.
 # $ScopeSetting: the scope that is active now. $SignIn: see Complete-SignIn.
-function Write-Summary($Status, [string]$Email, [string]$Scope, [string]$ScopeSetting, [bool]$Respond, [bool]$First, [string]$SignIn = '') {
+function Write-Summary($Status, [string]$Email, [string]$Scope, [string]$ScopeSetting, [bool]$Respond, [bool]$First, [string]$SignIn = '', [bool]$EntraAudit = $false) {
     $settings = 'management UI > Settings'
     $config = Get-Value $Status 'config'
     $sends = if ($ScopeSetting -ne 'mailbox') {
@@ -2017,6 +2029,7 @@ function Write-Summary($Status, [string]$Email, [string]$Scope, [string]$ScopeSe
     $rows.Add(@('Sends email as', $sends))
     $rows.Add(@('Response actions', $(if ($Respond) { 'allowed' } else { 'not allowed (email only). To allow them: ./install.ps1 -ResponsePermissions yes' })))
     $rows.Add(@('Automatic response', (Get-AutoResponseText $config $First)))
+    $rows.Add(@('Passkeys added', $(if ($EntraAudit) { 'checked (Entra directory audit log)' } else { 'not checked. To check them: ./install.ps1 -Update -EntraAuditLog yes' })))
     $rows.Add(@('proxycheck.io key', $keyText))
     if ($SignIn -eq 'out') { $rows.Add(@('Azure CLI', 'signed out on this computer')) }
     elseif ($SignIn -eq 'in') { $rows.Add(@('Azure CLI', "signed in on this computer as $(Get-AzUser). To sign out: az logout --username $(Get-AzUser)")) }
@@ -2283,9 +2296,20 @@ function Install-Monitor {
             else { Read-YesNo 'Allow response actions (revoke sessions, block sign-in, turn off inbox rules)? Automatic response is off by default.' $true }
         }
     }
+    # A permission that is only added when asked for: -EntraAuditLog yes, or yes to the question
+    # of a first install. -Yes and -Update keep the setting of the installation, else no.
+    $entraAudit = switch ($EntraAuditLog) {
+        'yes' { $true } 'no' { $false }
+        default {
+            if ($existing.ContainsKey('ENTRA_AUDIT_LOG')) { $existing['ENTRA_AUDIT_LOG'] -eq 'true' }
+            elseif ($Yes -or $isUpdate) { $false }
+            else { Read-YesNo 'Alert when a passkey or Windows Hello is added to an account (read the Entra directory audit log: AuditLog.Read.All)?' $true }
+        }
+    }
     $graphRoles = @($script:GraphRolesBase)
     if ($scope -eq 'tenant') { $graphRoles += $script:GraphRolesMail }
     if ($respond) { $graphRoles += $script:GraphRolesResponse }
+    if ($entraAudit) { $graphRoles += $script:GraphRolesEntraAudit }
     $graphRoles = @($graphRoles | Select-Object -Unique)
     if ($respond) { $graphRoles = @($graphRoles | Where-Object { $_ -ne 'MailboxSettings.Read' }) }
 
@@ -2379,6 +2403,7 @@ function Install-Monitor {
         MAIL_SEND_SCOPE = $scopeSetting
         MAIL_SEND_GROUP = $(if ($scopeSetting -eq 'mailbox') { $sendGroup } else { '' })
         RESPONSE_PERMISSIONS = $(if ($respond) { 'true' } else { 'false' })
+        ENTRA_AUDIT_LOG = $(if ($entraAudit) { 'true' } else { 'false' })
         APPLICATIONINSIGHTS_AUTHENTICATION_STRING = "Authorization=AAD;ClientId=$($script:Uami.clientId)"
         HOST_LOGS = $script:HostLogLevel
     }
@@ -2416,7 +2441,7 @@ function Install-Monitor {
     if ($DryRun -or $script:Batch) { return }
     # Last: the summary stays on the screen. The sign-out is after each step that uses the Azure CLI.
     $signIn = Complete-SignIn
-    Write-Summary $status -Email $shown -Scope $scope -ScopeSetting $scopeSetting -Respond $respond -First (-not $existingRg) -SignIn $signIn
+    Write-Summary $status -Email $shown -Scope $scope -ScopeSetting $scopeSetting -Respond $respond -First (-not $existingRg) -SignIn $signIn -EntraAudit $entraAudit
 }
 
 function Test-Monitor {
@@ -2621,6 +2646,9 @@ Options:
                              block sign-in, and turn off inbox rules. Management UI admins can
                              then use these actions on the user page. The automatic response
                              stays off until you turn it on in the management UI.
+  -EntraAuditLog <a>         ask (default), yes, or no: read the Entra directory audit log
+                             (AuditLog.Read.All) and alert when a passkey, Windows Hello, or a
+                             Temporary Access Pass is added to an account. Works with -Update.
   -UiAdmins <upn>,<upn>      More management UI admins. You get the role automatically.
   -UiSessionHours <1-24>     How long a management UI sign-in lasts. Default: 8 hours. Later runs
                              keep the value.

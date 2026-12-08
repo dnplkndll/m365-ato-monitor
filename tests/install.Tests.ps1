@@ -60,7 +60,8 @@ BeforeAll {
         $graphSp = @{ id = 'graph-sp'; appId = '00000003-0000-0000-c000-000000000000'
             appRoles = @('Mail.Send', 'User.ReadBasic.All', 'MailboxSettings.Read', 'MailboxSettings.ReadWrite',
                          'User.RevokeSessions.All', 'User.EnableDisableAccount.All', 'User.Read.All',
-                         'AuditLogsQuery.Read.All', 'RoleManagement.Read.Directory', 'Application.Read.All') | ForEach-Object {
+                         'AuditLogsQuery.Read.All', 'RoleManagement.Read.Directory', 'Application.Read.All',
+                         'AuditLog.Read.All') | ForEach-Object {
                 @{ id = "role-$_"; value = $_; allowedMemberTypes = @('Application') } }
             oauth2PermissionScopes = @(@{ id = 'scope-user-read'; value = 'User.Read' }) }
         $o365Sp = @{ id = 'o365-sp'; appId = 'c5393580-f805-4401-95e8-94b7a6ef2fc2'
@@ -2004,6 +2005,23 @@ Describe 'The questions and the summary of an install' {
         Get-Said | Should -Match 'Response actions:\s+not allowed \(email only\)\. To allow them: \./install\.ps1 -ResponsePermissions yes'
     }
 
+    It 'asks about the Entra audit log and grants AuditLog.Read.All for Enter' {
+        Install-Monitor
+        $global:Asked | Should -Contain ('Alert when a passkey or Windows Hello is added to an account (read the Entra ' +
+                                         'directory audit log: AuditLog.Read.All)? [Y/n]')
+        Get-GraphRoles 'sp-app-1' | Should -Contain 'AuditLog.Read.All'
+        $global:Fake.Created.settings['ENTRA_AUDIT_LOG'] | Should -Be 'true'
+        Get-Said | Should -Match 'Passkeys added:\s+checked \(Entra directory audit log\)'
+    }
+
+    It 'grants no AuditLog.Read.All for n, and says how to turn it on' {
+        $global:Answers = @{ 'Alert when a passkey' = 'n' }
+        Install-Monitor
+        Get-GraphRoles 'sp-app-1' | Should -Not -Contain 'AuditLog.Read.All'
+        $global:Fake.Created.settings['ENTRA_AUDIT_LOG'] | Should -Be 'false'
+        Get-Said | Should -Match 'Passkeys added:\s+not checked\. To check them: \./install\.ps1 -Update -EntraAuditLog yes'
+    }
+
     It 'ends with a summary: the URL, the email scope, the response, and the key' {
         Install-Monitor
         $text = Get-Said
@@ -2346,6 +2364,42 @@ Describe 'Rerun after an install' {
     It 'keeps the alert mailbox and the response permissions' {
         $global:Fake.Created.settings['RESPONSE_PERMISSIONS'] | Should -Be 'true'
         $global:Fake.Created.settings['ADMIN_EMAIL'] | Should -Be 'security@contoso.com'
+    }
+}
+
+Describe 'The Entra audit log option' {
+    BeforeAll {
+        New-FakeAzure
+        Mock Start-Sleep {}
+        Mock Read-Host { 'y' }
+        Mock Invoke-WebRequest { [pscustomobject]@{ StatusCode = 200; Content = '{"status":"healthy","checks":{"azure_ad_token":"ok"}}' } }
+        $DryRun = $false; $Yes = $true; $Update = $false
+        $AdminEmail = 'security@contoso.com'; $Location = 'eastus'; $Name = 'm365-ato-monitor'
+        $ResponsePermissions = 'no'; $MailSendScope = 'tenant'; $UiAdmins = @(); $SubscriptionId = ''
+        $EntraAuditLog = 'ask'
+        Install-Monitor
+    }
+
+    It 'is not added by -Yes or by -Update alone' {
+        Get-GraphRoles 'sp-app-1' | Should -Not -Contain 'AuditLog.Read.All'
+        $global:Fake.Created.settings['ENTRA_AUDIT_LOG'] | Should -Be 'false'
+        $Update = $true; $AdminEmail = ''
+        Install-Monitor
+        Get-GraphRoles 'sp-app-1' | Should -Not -Contain 'AuditLog.Read.All'
+    }
+
+    It 'is added by -Update -EntraAuditLog yes, kept by a later -Update, and removed by no' {
+        $Update = $true; $AdminEmail = ''; $EntraAuditLog = 'yes'
+        Install-Monitor
+        Get-GraphRoles 'sp-app-1' | Should -Contain 'AuditLog.Read.All'
+        $global:Fake.Created.settings['ENTRA_AUDIT_LOG'] | Should -Be 'true'
+        $EntraAuditLog = 'ask'
+        Install-Monitor
+        Get-GraphRoles 'sp-app-1' | Should -Contain 'AuditLog.Read.All'
+        $EntraAuditLog = 'no'
+        Install-Monitor
+        Get-GraphRoles 'sp-app-1' | Should -Not -Contain 'AuditLog.Read.All'
+        $global:Fake.Created.settings['ENTRA_AUDIT_LOG'] | Should -Be 'false'
     }
 }
 

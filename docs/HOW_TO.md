@@ -14,6 +14,7 @@ Procedures for common tasks. Each section is independent.
 | Run the onboarding scan again | Management UI > Overview > Tools ([Run the onboarding scan](#run-the-onboarding-scan)) |
 | Management UI admins | Management UI > Settings > Management UI access, the Entra admin center, or `./install.ps1 -UiAdmins` ([Give other people access](#give-other-people-access-to-the-management-ui)) |
 | Graph permissions for the response actions | `./install.ps1 -ResponsePermissions yes` or `no` |
+| Alerts for passkeys and Windows Hello added (Entra directory audit log) | `./install.ps1 -Update -EntraAuditLog yes` or `no` |
 | Mail.Send for the alert mailbox only | `./install.ps1 -MailSendScope mailbox` ([Limit Mail.Send](#limit-mailsend-to-the-alert-mailbox)) |
 | A new version of the code | `./install.ps1 -Update` ([Update the monitor](#update-the-monitor)) |
 | Repair the Azure resources or the app registrations | `./install.ps1` (run it again) |

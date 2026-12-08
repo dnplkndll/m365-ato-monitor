@@ -297,6 +297,7 @@ Automatic response starts off. If a step fails, follow the `Fix` message. Then r
 | `-SubscriptionId` | The current `az` subscription | The Azure subscription |
 | `-Tenant` | The tenant of the current `az` sign-in | A domain of the tenant, or its tenant ID. For a second tenant ([Install in another tenant](#install-in-another-tenant)). `-Update`, `-Verify`, and `-Uninstall` take it too |
 | `-ResponsePermissions` | `ask` | `yes`, `no`, or `ask`. With `ask`, a rerun keeps the earlier choice. `no` removes the permissions |
+| `-EntraAuditLog` | `ask` | `yes`: grant `AuditLog.Read.All` (read only), and alert when a passkey, Windows Hello, or another sign-in method is added to an account. Microsoft writes these only to the Entra directory audit log. `no` removes the permission. With `ask`, a rerun keeps the earlier choice; a first install asks. `-Yes` and `-Update` do not add it. Works with `-Update` |
 | `-MailSendScope` | Asks (`tenant`) | `tenant`: Graph `Mail.Send` for every mailbox, no other sign-in. `mailbox`: the app can send only as the alert mailbox, through the Exchange Online group `<name>-senders`. This choice needs the ExchangeOnlineManagement module and an Exchange Online sign-in with a device code ([How-To](HOW_TO.md#limit-mailsend-to-the-alert-mailbox)). The script installs the module if it is missing. A rerun keeps the earlier choice |
 | `-UiAdmins` | (none) | More users who get the Monitor.Admin role, for example `-UiAdmins sam@contoso.com,alex@contoso.com`. You get it automatically |
 | `-DryRun` | | Show each change. Make no change |
@@ -477,7 +478,7 @@ The response settings need the response permissions (`-ResponsePermissions yes`)
 | `APPLICATIONINSIGHTS_AUTHENTICATION_STRING` | The host sends telemetry with the managed identity (`Authorization=AAD;ClientId=<identity>`). Application Insights accepts no other telemetry |
 | `ACTION_GROUP_ID` | The health alert action group |
 | `ADMIN_UI_ENABLED`, `MONITOR_HOSTNAME` | The management UI and the links in emails |
-| `MAIL_SEND_SCOPE`, `MAIL_SEND_GROUP`, `RESPONSE_PERMISSIONS` | The choices of `-MailSendScope` and `-ResponsePermissions` |
+| `MAIL_SEND_SCOPE`, `MAIL_SEND_GROUP`, `RESPONSE_PERMISSIONS`, `ENTRA_AUDIT_LOG` | The choices of `-MailSendScope`, `-ResponsePermissions`, and `-EntraAuditLog` |
 
 ## 6. Troubleshooting
 

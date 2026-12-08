@@ -1,0 +1,1149 @@
+[
+ {
+  "id": "Authentication Methods_421a2589-94ce-2898-3e73-295ce815438a_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "421a2589-94ce-2898-3e73-295ce815438a",
+  "result": "success",
+  "resultReason": "User registered security info",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T15:58:29.4397776Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "userPrincipalName": "user1@contoso.com",
+    "ipAddress": "203.0.113.10",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "0000000c-0000-0000-c000-000000000000",
+    "displayName": "Microsoft App Access Panel",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "type": "User",
+    "userPrincipalName": "user1@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "Microsoft App Access Panel (0000000c-0000-0000-c000-000000000000)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_6526c238-c48d-a8b6-9e61-78fc2ca96203_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "6526c238-c48d-a8b6-9e61-78fc2ca96203",
+  "result": "success",
+  "resultReason": "User registered all required security info",
+  "activityDisplayName": "User registered all required security info",
+  "activityDateTime": "2026-12-07T15:58:29Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "userPrincipalName": "user1@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "type": "User",
+    "userPrincipalName": "user1@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"0000000c-0000-0000-c000-000000000000\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_744b41b0-4a43-3484-804a-35a0a75c0333_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "744b41b0-4a43-3484-804a-35a0a75c0333",
+  "result": "success",
+  "resultReason": "User registered Fido2 Authentication Method",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T15:58:23.7851134Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "userPrincipalName": "user1@contoso.com",
+    "ipAddress": "203.0.113.12",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "0000000c-0000-0000-c000-000000000000",
+    "displayName": "Microsoft App Access Panel",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "type": "User",
+    "userPrincipalName": "user1@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "Fido2AuthenticationMethod.Id",
+      "oldValue": "\"\"",
+      "newValue": "\"FAKEKEYe5185781d8e58a68a5d9e3f1\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.DisplayName",
+      "oldValue": "\"\"",
+      "newValue": "\"Key 1\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreatedDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/7/2026 3:58:21 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreationDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/7/2026 3:58:21 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.Model",
+      "oldValue": "\"\"",
+      "newValue": "\"YubiKey 5 Series with NFC (Consumer Profile)\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AaGuid",
+      "oldValue": "\"\"",
+      "newValue": "\"f4ce5fc0-57d3-46f5-a736-efb7d5bc63b5\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationLevel",
+      "oldValue": "\"\"",
+      "newValue": "\"Attested\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationCertificates",
+      "oldValue": "\"\"",
+      "newValue": "\"FAKEKEYb49e0c81fec4d58e88313e75\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PasskeyType",
+      "oldValue": "\"\"",
+      "newValue": "\"DeviceBound\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PublicKeyCredential",
+      "oldValue": "\"\"",
+      "newValue": "\"****\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "Microsoft App Access Panel (0000000c-0000-0000-c000-000000000000)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_4c8ed8b6-fdce-f733-3357-0f0450a1f375_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "4c8ed8b6-fdce-f733-3357-0f0450a1f375",
+  "result": "success",
+  "resultReason": "User registered Passkey",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T15:58:23Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "userPrincipalName": "user1@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": "User 1",
+    "type": "User",
+    "userPrincipalName": "user1@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AuthenticationMethodType",
+    "value": "Passkey"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Passkey"
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"0000000c-0000-0000-c000-000000000000\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Device Registration Service_744b41b0-4a43-3484-804a-35a0a75c0333_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "744b41b0-4a43-3484-804a-35a0a75c0333",
+  "result": "success",
+  "resultReason": "(blank)",
+  "activityDisplayName": "Add Passkey (device-bound)",
+  "activityDateTime": "2026-12-07T15:58:22.0214145Z",
+  "loggedByService": "Device Registration Service",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "25f80989-48f4-a625-c7f8-586965197b64",
+    "displayName": null,
+    "userPrincipalName": "user1@contoso.com",
+    "ipAddress": "203.0.113.13",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": null,
+    "displayName": "FAKEKEY7259d1d6ef9b34ef553eaaec",
+    "type": "User",
+    "userPrincipalName": "user1@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "searchableDeviceKey",
+      "oldValue": "[]",
+      "newValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEY1fb9b4bbfd6e0e94dde9d8de\",\"creationTime\":\"12/7/2026 3:58:21 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]"
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AdditionalInfo",
+    "value": "Successfully provisioned webauthn key with identifier FAKEKEY1fb9b4bbfd6e0e94dde9d8de for user 25f80989-48f4-a625-c7f8-586965197b64. Details: none"
+   },
+   {
+    "key": "AAGuid",
+    "value": "f4ce5fc0-57d3-46f5-a736-efb7d5bc63b5"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_47b567bc-f43a-4449-237d-3843b6911ec4_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "47b567bc-f43a-4449-237d-3843b6911ec4",
+  "result": "success",
+  "resultReason": "User registered Fido2 Authentication Method",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T16:23:44.658352Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.14",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "Fido2AuthenticationMethod.Id",
+      "oldValue": "\"\"",
+      "newValue": "\"FAKEKEY9b3b7ceb75e2332014b438fa\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.DisplayName",
+      "oldValue": "\"\"",
+      "newValue": "\"Key 2\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreatedDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/7/2026 4:23:42 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreationDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/7/2026 4:23:42 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.Model",
+      "oldValue": "\"\"",
+      "newValue": "\"YubiKey 5 Series with NFC (Consumer Profile)\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AaGuid",
+      "oldValue": "\"\"",
+      "newValue": "\"f4ce5fc0-57d3-46f5-a736-efb7d5bc63b5\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationLevel",
+      "oldValue": "\"\"",
+      "newValue": "\"Attested\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationCertificates",
+      "oldValue": "\"\"",
+      "newValue": "\"FAKEKEYb49e0c81fec4d58e88313e75\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PasskeyType",
+      "oldValue": "\"\"",
+      "newValue": "\"DeviceBound\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PublicKeyCredential",
+      "oldValue": "\"\"",
+      "newValue": "\"****\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Device Registration Service_47b567bc-f43a-4449-237d-3843b6911ec4_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "47b567bc-f43a-4449-237d-3843b6911ec4",
+  "result": "success",
+  "resultReason": "(blank)",
+  "activityDisplayName": "Add Passkey (device-bound)",
+  "activityDateTime": "2026-12-07T16:23:42.9391249Z",
+  "loggedByService": "Device Registration Service",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": null,
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.15",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": null,
+    "displayName": "FAKEKEY607d3598033d416841c7d9d2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "searchableDeviceKey",
+      "oldValue": "[]",
+      "newValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEY5cb99a64bab265cf3a2454af\",\"creationTime\":\"12/7/2026 4:23:42 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]"
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AdditionalInfo",
+    "value": "Successfully provisioned webauthn key with identifier FAKEKEY5cb99a64bab265cf3a2454af for user 8ba9ba2a-3e49-bb1a-1999-6cdc404a0859. Details: none"
+   },
+   {
+    "key": "AAGuid",
+    "value": "f4ce5fc0-57d3-46f5-a736-efb7d5bc63b5"
+   }
+  ]
+ },
+ {
+  "id": "Device Registration Service_07740b00-7def-0758-ba26-67937216dd2f_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "07740b00-7def-0758-ba26-67937216dd2f",
+  "result": "success",
+  "resultReason": "(blank)",
+  "activityDisplayName": "Add passwordless phone sign-in credential",
+  "activityDateTime": "2026-12-07T15:25:34.0571776Z",
+  "loggedByService": "Device Registration Service",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "74d7b336-5c9c-64ba-25e6-598456b81cd2",
+    "displayName": null,
+    "userPrincipalName": "user3@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "74d7b336-5c9c-64ba-25e6-598456b81cd2",
+    "displayName": null,
+    "type": "User",
+    "userPrincipalName": "user3@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "searchableDeviceKey",
+      "oldValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEYa69ba1d8ed225c27092a2263\",\"creationTime\":\"12/7/2026 2:41:36 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]",
+      "newValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEYa69ba1d8ed225c27092a2263\",\"creationTime\":\"12/7/2026 2:41:36 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}},{\"usage\":\"NGC\",\"keyIdentifier\":\"FAKEKEYf78962176eb442f4d919188d\",\"creationTime\":\"12/7/2026 3:25:33 PM +00:00\",\"deviceId\":\"9190b757-c974-3d47-286e-a738a99d4eee\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":1,\"VolumeType\":0,\"SupportsNotification\":1,\"WipKeyVersion\":0,\"KeyStrength\":2,\"KeyFormat\":1,\"Platform\":2,\"SyncType\":0,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]"
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AdditionalInfo",
+    "value": "Successfully provisioned key with identifier FAKEKEY90c97717b1381d54d41d994d. KeyStrength: Normal. Details: Attributes: [supports_notification ], Platform: [Ios]"
+   },
+   {
+    "key": "AAGuid",
+    "value": "Unknown"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_b64af1d7-0b9b-a2ab-eb92-78867db3319f_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "b64af1d7-0b9b-a2ab-eb92-78867db3319f",
+  "result": "success",
+  "resultReason": "User deleted Microsoft Authenticator Authentication Method",
+  "activityDisplayName": "User deleted security info",
+  "activityDateTime": "2026-12-07T13:39:50.7131315Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Delete",
+  "initiatedBy": {
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.16",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "MsGraphPhoneAppDetail.id",
+      "oldValue": "\"fc7c6564-5baa-891f-1f09-316b6d1c52e0\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.deviceName",
+      "oldValue": "\"Phone\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.deviceTag",
+      "oldValue": "\"SoftwareTokenActivated\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.phoneAppVersion",
+      "oldValue": "\"6.2611.7583\"",
+      "newValue": "\"\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_5181bd90-2bae-31cd-bcd8-4f82ab958a58_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "5181bd90-2bae-31cd-bcd8-4f82ab958a58",
+  "result": "success",
+  "resultReason": "User changed default security info to Mobile Phone SMS",
+  "activityDisplayName": "User changed default security info",
+  "activityDateTime": "2026-12-07T13:39:41Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Update",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AuthenticationMethodType",
+    "value": "MobilePhoneSMS"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Mobile Phone SMS"
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"19db86c3-b2b9-44cc-b339-36da233a3be2\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_e3e08440-97b6-cb7c-d2f9-5887fb82dc4f_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "e3e08440-97b6-cb7c-d2f9-5887fb82dc4f",
+  "result": "success",
+  "resultReason": "User registered Alternate Mobile Phone Call",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T13:38:47Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "TransactionId",
+    "value": "85204fbd-3816-2ee3-6598-474a2a885324"
+   },
+   {
+    "key": "AuthenticationMethodType",
+    "value": "AltMobilePhoneCall"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Alternate Mobile Phone Call"
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"19db86c3-b2b9-44cc-b339-36da233a3be2\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_9fee5847-199c-4543-a24b-e628c1fdc941_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "9fee5847-199c-4543-a24b-e628c1fdc941",
+  "result": "success",
+  "resultReason": "User registered security info",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T13:38:46.9712162Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.17",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_3988160f-c586-8f62-46f0-c355f5042abd_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "3988160f-c586-8f62-46f0-c355f5042abd",
+  "result": "success",
+  "resultReason": "User registered phone method",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-07T13:38:45.168349Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "userPrincipalName": "user2@contoso.com",
+    "ipAddress": "203.0.113.18",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "8ba9ba2a-3e49-bb1a-1999-6cdc404a0859",
+    "displayName": "User 2",
+    "type": "User",
+    "userPrincipalName": "user2@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "Phone.Phone.Id",
+      "oldValue": null,
+      "newValue": "\"58b0c95b-5d2e-9ca1-b9a0-73b0e1da85b5\""
+     },
+     {
+      "displayName": "Phone.Phone.PhoneType",
+      "oldValue": null,
+      "newValue": "\"AlternateMobile\""
+     },
+     {
+      "displayName": "Phone.Phone.PhoneNumber",
+      "oldValue": null,
+      "newValue": "\"+1 5555550100\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_0e2d3ed5-b9d8-02cd-7eb7-8a46d399162d_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "0e2d3ed5-b9d8-02cd-7eb7-8a46d399162d",
+  "result": "success",
+  "resultReason": "User deleted Authenticator App with Notification and Code",
+  "activityDisplayName": "User deleted security info",
+  "activityDateTime": "2026-12-07T15:27:32Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Delete",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "66f5484b-02bd-2832-e820-c19c2968ea2c",
+    "displayName": "User 3",
+    "userPrincipalName": "user4@contoso.com",
+    "ipAddress": "203.0.113.11",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "66f5484b-02bd-2832-e820-c19c2968ea2c",
+    "displayName": "User 3",
+    "type": "User",
+    "userPrincipalName": "user4@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "TransactionId",
+    "value": "7a1d9af8-c800-b52f-d696-62ac340495ea"
+   },
+   {
+    "key": "AuthenticationMethodType",
+    "value": "AppNotificationAndCode"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Authenticator App with Notification and Code"
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"19db86c3-b2b9-44cc-b339-36da233a3be2\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_729400b8-6a2e-8651-c15e-b7352726c497_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "729400b8-6a2e-8651-c15e-b7352726c497",
+  "result": "success",
+  "resultReason": "User deleted Microsoft Authenticator Authentication Method",
+  "activityDisplayName": "User deleted security info",
+  "activityDateTime": "2026-12-07T15:27:31.208035Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Delete",
+  "initiatedBy": {
+   "user": {
+    "id": "66f5484b-02bd-2832-e820-c19c2968ea2c",
+    "displayName": "User 3",
+    "userPrincipalName": "user4@contoso.com",
+    "ipAddress": "203.0.113.19",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "66f5484b-02bd-2832-e820-c19c2968ea2c",
+    "displayName": "User 3",
+    "type": "User",
+    "userPrincipalName": "user4@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "MsGraphPhoneAppDetail.id",
+      "oldValue": "\"54a85181-94aa-060b-e4d6-674f737fa0c8\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.deviceName",
+      "oldValue": "\"Phone\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.deviceTag",
+      "oldValue": "\"SoftwareTokenActivated\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "MsGraphPhoneAppDetail.phoneAppVersion",
+      "oldValue": "\"6.2611.7583\"",
+      "newValue": "\"\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_99cbcd39-7b4e-84ff-c163-885f3d9ff85a_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "99cbcd39-7b4e-84ff-c163-885f3d9ff85a",
+  "result": "failure",
+  "resultReason": "A system error has occurred.",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-06T13:17:19Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "b9fd8fc9-3610-02e4-4863-a87fea7c7747",
+    "displayName": "User 4",
+    "userPrincipalName": "user5@contoso.com",
+    "ipAddress": "203.0.113.20",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "b9fd8fc9-3610-02e4-4863-a87fea7c7747",
+    "displayName": "User 4",
+    "type": "User",
+    "userPrincipalName": "user5@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "TransactionId",
+    "value": "6ae2eafb-8162-828c-082a-53da6179042a"
+   },
+   {
+    "key": "AuthenticationMethodType",
+    "value": "AppCodeOnly"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Authenticator App with Code"
+   },
+   {
+    "key": "DetailedErrorMessage",
+    "value": "A system error has occurred."
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"0000000c-0000-0000-c000-000000000000\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_77e6f99b-7ee5-7466-6368-206851fe45dd_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "77e6f99b-7ee5-7466-6368-206851fe45dd",
+  "result": "success",
+  "resultReason": "User registered Fido2 Authentication Method",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-05T20:32:09.9041936Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Create",
+  "initiatedBy": {
+   "user": {
+    "id": "59e78d9f-417d-be31-ec63-992c9db74916",
+    "displayName": "User 5",
+    "userPrincipalName": "user6@contoso.com",
+    "ipAddress": "203.0.113.19",
+    "userType": "Member",
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   },
+   "app": {
+    "appId": "19db86c3-b2b9-44cc-b339-36da233a3be2",
+    "displayName": "My Signins",
+    "servicePrincipalId": null,
+    "servicePrincipalName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "59e78d9f-417d-be31-ec63-992c9db74916",
+    "displayName": "User 5",
+    "type": "User",
+    "userPrincipalName": "user6@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "Fido2AuthenticationMethod.Id",
+      "oldValue": "\"\"",
+      "newValue": "\"FAKEKEY7f0b0df136c0b23fd50f7cbb\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.DisplayName",
+      "oldValue": "\"\"",
+      "newValue": "\"Key 3\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreatedDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/5/2026 8:32:08 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.CreationDateTime",
+      "oldValue": "\"\"",
+      "newValue": "\"12/5/2026 8:32:08 PM\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.Model",
+      "oldValue": "\"\"",
+      "newValue": "\"Windows Hello VBS Hardware Authenticator\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AaGuid",
+      "oldValue": "\"\"",
+      "newValue": "\"de742869-b73c-0c6a-ed0a-fe9d8e5746dd\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationLevel",
+      "oldValue": "\"\"",
+      "newValue": "\"NotAttested\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.AttestationCertificates",
+      "oldValue": "\"\"",
+      "newValue": "\"\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PasskeyType",
+      "oldValue": "\"\"",
+      "newValue": "\"DeviceBound\""
+     },
+     {
+      "displayName": "Fido2AuthenticationMethod.PublicKeyCredential",
+      "oldValue": "\"\"",
+      "newValue": "\"****\""
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "InitiatedFrom",
+    "value": "My Signins (19db86c3-b2b9-44cc-b339-36da233a3be2)"
+   }
+  ]
+ },
+ {
+  "id": "Authentication Methods_91499203-1e43-86fd-ec9d-ac5016ff4964_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "91499203-1e43-86fd-ec9d-ac5016ff4964",
+  "result": "success",
+  "resultReason": "User registered Fido",
+  "activityDisplayName": "User registered security info",
+  "activityDateTime": "2026-12-05T20:32:09Z",
+  "loggedByService": "Authentication Methods",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "59e78d9f-417d-be31-ec63-992c9db74916",
+    "displayName": "User 5",
+    "userPrincipalName": "user6@contoso.com",
+    "ipAddress": "203.0.113.21",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": "59e78d9f-417d-be31-ec63-992c9db74916",
+    "displayName": "User 5",
+    "type": "User",
+    "userPrincipalName": "user6@contoso.com",
+    "groupType": null,
+    "modifiedProperties": []
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "TransactionId",
+    "value": "a4cd8c73-87ef-7897-e231-87adbf8f2d92"
+   },
+   {
+    "key": "AuthenticationMethodType",
+    "value": "Fido"
+   },
+   {
+    "key": "AuthenticationMethod",
+    "value": "Fido"
+   },
+   {
+    "key": "InitiatedBy",
+    "value": "NotAgentic"
+   },
+   {
+    "key": "PerformedBy",
+    "value": "{\"AppId\":\"19db86c3-b2b9-44cc-b339-36da233a3be2\",\"AgentType\":0,\"BlueprintId\":null}"
+   }
+  ]
+ },
+ {
+  "id": "Device Registration Service_77e6f99b-7ee5-7466-6368-206851fe45dd_AAAAA_1",
+  "category": "UserManagement",
+  "correlationId": "77e6f99b-7ee5-7466-6368-206851fe45dd",
+  "result": "success",
+  "resultReason": "(blank)",
+  "activityDisplayName": "Add Passkey (device-bound)",
+  "activityDateTime": "2026-12-05T20:32:08.5536202Z",
+  "loggedByService": "Device Registration Service",
+  "operationType": "Add",
+  "initiatedBy": {
+   "app": null,
+   "user": {
+    "id": "59e78d9f-417d-be31-ec63-992c9db74916",
+    "displayName": null,
+    "userPrincipalName": "user6@contoso.com",
+    "ipAddress": "203.0.113.13",
+    "userType": null,
+    "agentType": "notAgentic",
+    "homeTenantId": null,
+    "homeTenantName": null
+   }
+  },
+  "targetResources": [
+   {
+    "id": null,
+    "displayName": "FAKEKEY6fe77a4ba4eea501e98299eb",
+    "type": "User",
+    "userPrincipalName": "user6@contoso.com",
+    "groupType": null,
+    "modifiedProperties": [
+     {
+      "displayName": "searchableDeviceKey",
+      "oldValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEY5e4c5d8b27592ae51860c345\",\"creationTime\":\"12/5/2026 7:49:57 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]",
+      "newValue": "[{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEY5e4c5d8b27592ae51860c345\",\"creationTime\":\"12/5/2026 7:49:57 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":0,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}},{\"usage\":\"FIDO\",\"keyIdentifier\":\"FAKEKEYe796779f412ae8fcd9eefcde\",\"creationTime\":\"12/5/2026 8:32:08 PM +00:00\",\"deviceId\":\"00000000-0000-0000-0000-000000000000\",\"customKeyInformation\":{\"Version\":1,\"Attestation\":1,\"VolumeType\":0,\"SupportsNotification\":0,\"WipKeyVersion\":0,\"KeyStrength\":0,\"KeyFormat\":3,\"Platform\":0,\"SyncType\":1,\"FAKEKEY9492364738ad54f025dc5240\":0,\"ExtendedCustomKeyInfo\":null}}]"
+     }
+    ]
+   }
+  ],
+  "additionalDetails": [
+   {
+    "key": "AdditionalInfo",
+    "value": "Successfully provisioned webauthn key with identifier FAKEKEYe796779f412ae8fcd9eefcde for user 59e78d9f-417d-be31-ec63-992c9db74916. Details: none"
+   },
+   {
+    "key": "AAGuid",
+    "value": "de742869-b73c-0c6a-ed0a-fe9d8e5746dd"
+   }
+  ]
+ }
+]

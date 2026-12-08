@@ -16,6 +16,7 @@ from pathlib import Path
 
 import pytest
 
+import entra_audit
 import function_app
 
 _RECORDS = Path(__file__).parent / "records"
@@ -45,6 +46,12 @@ CASES = [
     ("app credential, the key pair of a SAML signing certificate",
      _record("app_credential_saml_signing_certificate.json"),
      "app_credential", "medium", "contoso-saml-app"),
+    # A passkey that an attacker adds still signs in after a password reset. Microsoft writes it
+    # only to the Entra directory audit log (Graph /auditLogs/directoryAudits, real records in
+    # entra_directory_audit.json); entra_audit.to_records() makes the record that the detectors read.
+    ("passkey added (Entra directory audit log)",
+     entra_audit.to_records(_record("entra_directory_audit.json"))[-1],
+     "mfa_change", "medium", "passkey"),
 ]
 
 

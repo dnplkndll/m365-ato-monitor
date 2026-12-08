@@ -501,8 +501,9 @@ _COMPROMISE_STEPS = {
     ],
     "mfa_change": [
         "Check the sign-in methods: Entra ID &gt; Users &gt; the user &gt; Authentication methods. "
-        "Ask the user (by phone, not email) about each method. Delete methods they do not know.",
-        "An attacker adds an MFA method to keep access after a password reset.",
+        "Ask the user (by phone, not email) about each method, passkeys included. Delete methods they do not know.",
+        "An attacker adds an MFA method or a passkey to keep access after a password reset. Revoking sessions "
+        "does not remove it.",
     ],
     "admin_role": [
         "Check the role members: Entra ID &gt; Roles and administrators &gt; the role. Remove members "
@@ -997,6 +998,9 @@ def posture(now: datetime = None) -> list:
     rows.append(("Stolen-session check", "On" if config.SESSION_CHECK_ENABLED else "Off",
                  not config.SESSION_CHECK_ENABLED))
     rows.append(("Mail access check", "On" if config.MAIL_ACCESS_CHECK else "Off", not config.MAIL_ACCESS_CHECK))
+    rows.append(("Passkeys added", "Checked (Entra directory audit log)" if config.entra_audit_log() else
+                 "Not checked: the unified audit log does not have them. To check them: "
+                 "./install.ps1 -Update -EntraAuditLog yes", False))
     allow = (f"{len(config.ALLOWED_NETWORKS)} IP ranges, {len(config.ALLOWED_ASNS)} networks (ASNs), "
              f"{len(config.INTERNAL_DOMAINS)} extra internal domains. iCloud Private Relay: "
              f"{'treated as normal' if config.PRIVATE_RELAY_TRUSTED else 'checked as VPN'}.")

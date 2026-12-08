@@ -161,7 +161,7 @@ Open the `/api/manage` link that the installer prints. Sign in with the account 
 | Mailbox forwarding | Forwarding to an external address (high) or an internal address (medium) | High or medium |
 | Mail flow (transport) rules | External BCC or redirect; skip spam filtering | High or medium |
 | OAuth consent | An app gets mailbox, file, or directory access, such as `Mail.Read` or `full_access_as_app` | High |
-| MFA changes | A method added or replaced, or the default method changed, on an account that already has MFA; per-user MFA turned off. A method change sends email only after another alert, or after a sign-in from a new network. All methods removed: listed, no email | High or medium |
+| MFA changes | A method added or replaced, or the default method changed, on an account that already has MFA; per-user MFA turned off. A method change sends email only after another alert, or after a sign-in from a new network. All methods removed: listed, no email. With `-EntraAuditLog yes`, also a passkey, Windows Hello for Business, platform credential, passwordless phone sign-in, or Temporary Access Pass added (the same email rule); removed: listed, no email | High or medium |
 | Admin roles | Global Administrator or another admin role assigned | High or medium |
 | Mailbox delegation | Full Access or Send As granted; a folder shared with everyone | Medium |
 | App credentials | A secret or certificate added to an app registration | Medium |

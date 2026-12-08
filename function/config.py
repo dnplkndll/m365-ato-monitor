@@ -311,6 +311,12 @@ def _bool_env(name, default):
 
 
 GEO_ANOMALY_ENABLED = _bool_env("GEO_ANOMALY_ENABLED", "true")
+
+
+def entra_audit_log() -> bool:
+    """ENTRA_AUDIT_LOG (install.ps1 -EntraAuditLog yes): read the Entra directory audit log
+    (entra_audit.py). Read at each call: install_roles() and the weekly report use it too."""
+    return _bool_env("ENTRA_AUDIT_LOG", "false")
 # Email a suspicious sign-in that failed (wrong password, for example a password
 # spray). Off: such sign-ins are logged and kept in the alert history, with no
 # email. A correct password that stopped at MFA or Conditional Access is not a

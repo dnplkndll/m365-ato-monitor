@@ -98,6 +98,11 @@ class TokenManager:
         """Token for Microsoft Graph (email alerts via sendMail)."""
         return self._get_token("graph", _GRAPH_SCOPE)
 
+    def drop_graph_token(self) -> None:
+        """Forget the cached Graph token. The next one has the roles granted since (a cached token keeps
+        the roles of when it was issued, for up to an hour)."""
+        self._tokens.pop("graph", None)
+
     def granted_graph_roles(self):
         """Graph application roles in the current token (from its "roles" claim), or None.
 

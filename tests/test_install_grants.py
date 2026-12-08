@@ -130,7 +130,7 @@ def test_install_roles_match_install_ps1():
     """Every role that install.ps1 grants is in INSTALL_ROLES (and nothing else is)."""
     text = (pathlib.Path(__file__).parent.parent / "install.ps1").read_text(encoding="utf-8")
     roles = set()
-    for name in ("GraphRolesBase", "GraphRolesMail", "GraphRolesResponse", "GraphRolesAccess"):
+    for name in ("GraphRolesBase", "GraphRolesMail", "GraphRolesResponse", "GraphRolesAccess", "GraphRolesEntraAudit"):
         m = re.search(rf"\$script:{name} = @\(([^)]*)\)", text)
         if m:
             roles |= set(re.findall(r"'([A-Za-z.]+)'", m.group(1)))
